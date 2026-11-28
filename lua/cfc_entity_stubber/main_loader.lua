@@ -25,15 +25,13 @@ local function findStubs( directory )
 end
 
 local function runStub( path, definition )
-    return xpcall( function()
+    return ProtectedCall( function()
         local apply = include( path )
         if not isfunction( apply ) then
             error( "Stub must return a function" )
         end
 
         return apply( definition )
-    end, function( err )
-        cfcEntityStubber.printMessage( "ERROR: " .. path .. ": " .. tostring( err ), Color( 255, 125, 0 ) )
     end )
 end
 
