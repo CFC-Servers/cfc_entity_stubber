@@ -65,8 +65,6 @@ local function loadStubs( directory, event, identifier )
 
             return false
         end
-
-        cfcEntityStubber.printMessage( "Successfully stubbed " .. kind .. " " .. class .. ".", Color( 0, 255, 0 ) )
     end )
 end
 
